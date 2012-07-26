@@ -2,14 +2,16 @@ Blocks and their respective GUIs compile with a bunch of compiler warning flags.
 
 # Blocks
 
-    -Wall -Wextra -Wundef -Wpointer-arith\
+Besides the default -Wall imposed by Xenomai [1], we also add
+
+    -Wextra -Wundef -Wpointer-arith\
     -Wcast-align -Wwrite-strings -Wswitch-enum -Wformat=2 -Wdisabled-optimization\
     -Wmissing-include-dirs -Wfloat-equal -Wstrict-prototypes -Wstrict-overflow=5\
     -Wswitch-default -Wconversion -Wsign-conversion
 
 # Gui
 
-Besides the default -Wall, we also add
+Besides the default -Wall imposed by Qt, we also add
 
     -Wextra -Wundef -Wpointer-arith -Wcast-align\
     -Wwrite-strings -Wcast-qual -Wswitch-enum -Wformat=2 -Wctor-dtor-privacy\
@@ -91,6 +93,8 @@ Xenomai goes bananas:
 * Wformat=2: Extra format checks on printf/scanf functions
 
 ### References
+
+[1] `xeno-config --skin=native --cflags` yields `-I/usr/include/xenomai -D_GNU_SOURCE -D_REENTRANT -Wall -pipe -D__XENO__`
 
 [1] http://stackoverflow.com/questions/5088460/flags-to-enable-thorough-and-verbose-g-warnings/9862800#9862800
 
