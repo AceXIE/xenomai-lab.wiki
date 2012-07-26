@@ -21,6 +21,10 @@ Besides the default -Wall imposed by Qt, we also add
 
 #Rejected
 
+I'm just being lazy with this one. I've been at it for hours, and frankly I'm afraid of touching the code so much without unit testing in place
+
+    -Wconversion
+
 This is actually useful most of the time, but the settings lib has a switch without a default I don't know what to do.
 
      -Wswitch-default
