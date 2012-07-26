@@ -21,11 +21,15 @@ Besides the default -Wall imposed by Qt, we also add
 
 #Rejected
 
+This one is pulling -Wunused-parameter which is a pain because I have unused parameters in every block.
+
+    -Wextra
+
 I'm very tempeted to put this one in:
 
     -Werror
 
-This can't be used because they make other libs blow up, but should be used for code cleanup:
+These can't be used because they make other libs blow up, but should be used for code cleanup:
 
     -pedantic -Wredundant-decls -Wno-unused -Wunreachable-code
 
