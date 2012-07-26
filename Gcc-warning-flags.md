@@ -21,6 +21,10 @@ Besides the default -Wall imposed by Qt, we also add
 
 #Rejected
 
+This one requires an overall rework of the Matrix type. Namely, instead of unsigned shorts for rows and columns, use size_t (or ssize_t). If this is a Linux only type it's creating an unnecessary portability issue. The Matrix lib was originally developped in Windows, for the record.
+
+    -Wstrict-overflow=5
+
 An input string is passed on to printf in matrix_print_pretty(), so I cannot use this one. And I check if it's valid before passing it to printf, by the way.
 
     -Wformat=2
