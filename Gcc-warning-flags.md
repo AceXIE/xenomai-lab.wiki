@@ -21,6 +21,10 @@ Besides the default -Wall imposed by Qt, we also add
 
 #Rejected
 
+This is actually useful most of the time, but the settings lib has a switch without a default I don't know what to do.
+
+     -Wswitch-default
+
 This one requires an overall rework of the Matrix type. Namely, instead of unsigned shorts for rows and columns, use size_t (or ssize_t). If this is a Linux only type it's creating an unnecessary portability issue. The Matrix lib was originally developped in Windows, for the record.
 
     -Wstrict-overflow=5
