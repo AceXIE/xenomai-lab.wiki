@@ -1,0 +1,99 @@
+Blocks and their respective GUIs compile with a bunch of compiler warning flags. This is a list and explanation of what they do.
+
+# Blocks
+
+    -Wall -Wextra -Wundef -Wpointer-arith\
+    -Wcast-align -Wwrite-strings -Wswitch-enum -Wformat=2 -Wdisabled-optimization\
+    -Wmissing-include-dirs -Wfloat-equal -Wstrict-prototypes -Wstrict-overflow=5\
+    -Wswitch-default -Wconversion -Wsign-conversion
+
+# Gui
+
+Besides the default -Wall, we also add
+
+    -Wextra -Wundef -Wpointer-arith -Wcast-align\
+    -Wwrite-strings -Wcast-qual -Wswitch-enum -Wformat=2 -Wctor-dtor-privacy\
+    -Wdisabled-optimization -Wmissing-include-dirs -Woverloaded-virtual\
+    -Wsign-promo -Wstrict-null-sentinel -Wno-unused
+
+
+#Rejected
+
+I'm very tempeted to put this one in:
+
+    -Werror
+
+This can't be used because they make other libs blow up, but should be used for code cleanup:
+
+    -pedantic -Wredundant-decls -Wno-unused -Wunreachable-code
+
+This one might be usefull for profiling:
+
+     -finstrument-functions
+
+I should probably implement this one (http://tinymicros.com/blog/index.php?s=ftrapv https://gist.github.com/1004768):
+
+    -ftrapv
+
+Doesn't allow Matrix to be returned. Should be passed by the caller as a reference. This one is complicated because it overuses the heap and is an unnecessary performance bottleneck [3]:
+
+    -Waggregate-return
+
+Needs patch on strmap. Maybe I should make this and even submit the patch:
+   
+    -Wshadow -Wsign-conversion
+
+This makes you turn off the warning manually, which sucks, but should be implemented in the library:
+
+    -Wno-unused
+
+Invalid:
+
+    -Wnoexcept
+
+Invalid for C:
+
+    -Wctor-dtor-privacy -Woverloaded-virtual -Wsign-promo -Wstrict-null-sentinel
+
+Invalid for C++:
+
+    -Wstrict-prototypes
+
+This throws an error on the common Qt convention Class::Class(QWidget *parent,) :
+
+    -Wshadow
+
+Qt libs go bananas:
+
+    -Wfloat-equal -Wstrict-overflow=5 -Wswitch-default -Wconversion -Wunreachable-code -Wsign-conversion
+
+Xenomai goes bananas:
+
+    -pedantic -Wold-style-cast -Wcast-qual
+
+### Quick reference
+
+* Wextra, -Wall: essential.
+* Wfloat-equal: useful because usually testing floating-point numbers for equality is bad.
+* Wundef: warn if an uninitialized identifier is evaluated in an #if directive.
+* Wshadow: warn whenever a local variable shadows another local variable, parameter or global variable or whenever a built-in function is shadowed.
+* Wpointer-arith: warn if anything depends upon the size of a function or of void.
+* Wcast-align: warn whenever a pointer is cast such that the required alignment of the target is increased. For example, warn if a char * is cast to an int * on machines where integers can only be accessed at two- or four-byte boundaries.
+* Wstrict-prototypes: warn if a function is declared or defined without specifying the argument types.
+* Wstrict-overflow=5: warns about cases where the compiler optimizes based on the assumption that signed overflow does not occur. (The value 5 may be too strict, see the manual page.)
+* Wwrite-strings: give string constants the type const char[length] so that copying the address of one into a non-const char * pointer will get a warning.
+* Waggregate-return: warn if any functions that return structures or unions are defined or called.
+* Wcast-qual: warn whenever a pointer is cast to remove a type qualifier from the target type*.
+* Wswitch-default: warn whenever a switch statement does not have a default case*. 
+* Wswitch-enum: warn whenever a switch statement has an index of enumerated type and lacks a case for one or more of the named codes of that enumeration*.
+* Wconversion: warn for implicit conversions that may alter a value*.
+* Wunreachable-code: warn if the compiler detects that code will never be executed*.
+* Wformat=2: Extra format checks on printf/scanf functions
+
+### References
+
+[1] http://stackoverflow.com/questions/5088460/flags-to-enable-thorough-and-verbose-g-warnings/9862800#9862800
+
+[2] http://stackoverflow.com/questions/3375697/useful-gcc-flags-for-c
+
+[3] http://www.cplusplus.com/forum/general/38007/
