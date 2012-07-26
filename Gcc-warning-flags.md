@@ -21,6 +21,10 @@ Besides the default -Wall imposed by Qt, we also add
 
 #Rejected
 
+An input string is passed on to printf in matrix_print_pretty(), so I cannot use this one. And I check if it's valid before passing it to printf, by the way.
+
+    -Wformat=2
+
 This one is pulling -Wunused-parameter which is a pain because I have unused parameters in every block.
 
     -Wextra
