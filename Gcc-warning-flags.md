@@ -21,6 +21,10 @@ Besides the default -Wall imposed by Qt, we also add
 
 #Rejected
 
+I really screwed up with this one. During initial string argument parsing in rt_block_io, I have an entangled mess of const/non-const char and literals.
+
+    -Wwrite-strings
+
 I'm just being lazy with this one. I've been at it for hours, and frankly I'm afraid of touching the code so much without unit testing in place
 
     -Wconversion Wsign-conversion
