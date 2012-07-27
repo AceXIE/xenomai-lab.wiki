@@ -9,6 +9,52 @@ Besides the default -Wall imposed by Xenomai [1], we also add
     -Wmissing-include-dirs -Wfloat-equal -Wstrict-prototypes -Wstrict-overflow=5\
     -Wswitch-default -Wconversion -Wsign-conversion
 
+### TODO
+
+Implementing all these warning flags is actual very invasive to the code and has to be done with extreme care. Here's what I did in the past:
+
+commit db3ab87c26b77e5bbfc4596008e2e00788e007bb
+Author: Jorge Azevedo <jorge.amado.azevedo@gmail.com>
+Date:   Thu Jul 26 18:51:14 2012 +0100
+
+    Fix -Wstrict-prototypes and -Wstrict-overflow=5
+    
+    Forgot some prototypes on the last commit.
+    The strict-overflow is only a _partial_ fix because it requires
+    a complete reworking of the Matrix type. Namely, it must use
+    size_t instead of unsigned shorts for its rows and columns. And
+    all the lib must adhere to this convention.
+
+commit fc25dc248fddd4f186c48b74342782c131e53a11
+Author: Jorge Azevedo <jorge.amado.azevedo@gmail.com>
+Date:   Thu Jul 26 18:34:14 2012 +0100
+
+    Fix -Wstrict-prototypes warnings
+    
+    My usage of function() and function(void) was inconsistent.
+    Also fixed in settings.h, which means I should submit it to the
+    author as a patch.
+
+commit 3a6ce1c4e16509f675e2160efc0995f5d8cb9b53
+Author: Jorge Azevedo <jorge.amado.azevedo@gmail.com>
+Date:   Thu Jul 26 18:26:09 2012 +0100
+
+    Fix -Wfloat-equal warnings
+    
+    There was a comparisson to zero on a floating point number in the
+    matrix library. I changed it to "< 0.001" as a hack and left
+    references for further studying. This really isn't my issue as I'm
+    not the original programmer of the library.
+
+commit 45aaffbeeb64e16f07269c3488eb11f9162b4ef8
+Author: Jorge Azevedo <jorge.amado.azevedo@gmail.com>
+Date:   Thu Jul 26 17:42:32 2012 +0100
+
+    Fix -Wwrite-strings warnings
+    
+    Mostly using const char whenever string literals are passed.
+
+
 # Gui
 
 Besides the default -Wall imposed by Qt, we also add
