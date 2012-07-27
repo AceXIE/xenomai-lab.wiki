@@ -1,5 +1,7 @@
 Blocks and their respective GUIs compile with a bunch of compiler warning flags. This is a list and explanation of what they do.
 
+**Heads up: ** -Wall -Wextra **-W** might be a better approach if possible. I don't know what -W but I should figure it out.
+
 # Blocks
 
 Besides the default -Wall imposed by Xenomai [1], we also add
