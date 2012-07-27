@@ -11,6 +11,12 @@ Besides the default -Wall imposed by Xenomai [1], we also add
     -Wmissing-include-dirs -Wfloat-equal -Wstrict-prototypes -Wstrict-overflow=5\
     -Wswitch-default -Wconversion -Wsign-conversion
 
+However, these are the ones I haven't rejected yet:
+
+    -Wundef -Wpointer-arith\
+    -Wcast-align -Wswitch-enum -Wdisabled-optimization\
+    -Wmissing-include-dirs -Wfloat-equal -Wstrict-prototypes
+
 ### TODO
 
 Implementing all these warning flags is actual very invasive to the code and has to be done with extreme care. Here's what I did in the past:
