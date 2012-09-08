@@ -201,5 +201,3 @@ Here is a list of helpful documents for further help on Xenomai.
 * [Xenomai - Configuring x86 kernels](http://xenomai.org/index.php/Configuring_x86_kernels) is the "go to" resource on kernel compilations. Some of the more obscure kernel options are mentioned in this document.
 
 * [Xenomai FAQ](http://xenomai.org/index.php/FAQs) also contains further information on kernel configuration, under the section "Tips and tricks".
-
-  \end{itemize}
