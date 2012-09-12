@@ -1,5 +1,7 @@
 # Introduction
 
+*This is a markdown version of the original Latex guide available [here](https://github.com/jorgeazevedo/xenomai-installation-howto)*
+
 This guide is intended to help installing **Xenomai** in **Ubuntu 10.04**.
 As it specifically provides commands to this distribution and version, the process should be quite similar on other Debian based distros.
 This Ubuntu version comes with 2.6.32.x kernel version, so a 2.6.32 kernel should be used.
