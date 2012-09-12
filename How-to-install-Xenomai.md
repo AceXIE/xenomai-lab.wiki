@@ -66,7 +66,7 @@ The first step in installing Xenomai is installing its libraries.
         sudo apt-get build-dep --no-install-recommends linux-image-2.6.32-21-generic
         sudo apt-get install libncurses5-dev kernel-package
 
-* Linux source code is usually located in \FPath|/usr/src|, so let's start by going there
+* Linux source code is usually located in `/usr/src`, so let's start by going there
 
         cd /usr/src
 
