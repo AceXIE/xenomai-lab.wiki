@@ -23,7 +23,7 @@ The first step in installing Xenomai is installing its libraries.
 
 * Download and untar Xenomai
 
-        wget -O - http://download.gna.org/xenomai/stable/xenomai-2.5.5.2.tar.bz2 | tar -jxf -}
+        wget -O - http://download.gna.org/xenomai/stable/xenomai-2.5.5.2.tar.bz2 | tar -jxf -
 
 
 * Go to its folder
