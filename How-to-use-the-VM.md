@@ -1,4 +1,4 @@
-This is a guide that illustrates how to to use the virtual box appliance available [here](http://www.ieeta.pt/xenomailab/XenomaiLab.zip).
+This is a guide that illustrates how to to use the virtual box appliance available [here](http://www.ieeta.pt/xenomailab/XenomaiLab.zip). This guide is still under construction.
 
 ## Install Virtual Box
 
